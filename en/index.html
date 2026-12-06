@@ -224,6 +224,13 @@
 .fb-version .fb-text { color: #b4b4b4; font-size: 0.92rem; line-height: 1.85; border-left: 2px solid var(--border); padding-left: 1.1rem; }
 .fb-version .fb-text p { margin-bottom: 1.1rem; }
 .menetelma + .fb-version { margin-top: 1.2rem; }
+.kuuntele { max-width: 640px; margin: 0 0 2rem; padding: 1rem 1.1rem 1.1rem; border: 1px solid #333; border-left: 2px solid var(--kulta); }
+.kuuntele-otsikko { font-size: 0.72rem; font-weight: 600; color: var(--kulta-kirkas); letter-spacing: var(--track-kyltti); text-transform: uppercase; margin: 0 0 0.75rem; }
+.kuuntele audio { display: block; width: 100%; height: 44px; color-scheme: dark; }
+.kuuntele-huom { font-size: 0.8rem; color: #b4b4b4; line-height: 1.6; margin: 0.75rem 0 0; }
+.kuuntele-huom a { color: var(--kulta-kirkas); text-decoration: underline; text-underline-offset: 2px; }
+.kuuntele-huom a:hover { color: var(--text); }
+.kuuntele audio:focus-visible, .kuuntele-huom a:focus-visible { outline: 2px solid var(--kulta); outline-offset: 3px; }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "be8ea1d3cd2a4b67bc7f5eedb786843a"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -499,6 +506,14 @@
       <button class="back-btn" onclick="backToList()">&larr; All writings</button>
       <h2 class="post-full-title">The spinning jenny didn't solve the Riemann hypothesis</h2>
       <div class="post-full-meta">December 4, 2026 &middot; Technology &middot; tuomaskuusisto.fi/en/#kehruu-jenny-ei-ratkaissut-riemannin-hypoteesia</div>
+      <section class="kuuntele" aria-labelledby="kuuntele-post35-otsikko" lang="en">
+        <h3 class="kuuntele-otsikko" id="kuuntele-post35-otsikko">Listen to this post (7 min)</h3>
+        <audio controls preload="none" aria-label="Audio version of the post The spinning jenny didn&#x27;t solve the Riemann hypothesis, in English, 7 minutes" aria-describedby="kuuntele-post35-huom">
+          <source src="../Aani/post35-en.mp3" type="audio/mpeg">
+          <a href="../Aani/post35-en.mp3">Download the audio as MP3 (3.4 MB)</a>
+        </audio>
+        <p class="kuuntele-huom" id="kuuntele-post35-huom">The voice was generated with AI from the author&#x27;s own voice. The full text is below. <a href="../Aani/post35-en.mp3" download>Download the audio as MP3 (3.4 MB)</a></p>
+      </section>
       <img class="post-image" loading="lazy" decoding="async" width="760" height="507" src="../Kuvat/post35-kehruu-jenny-ei-ratkaissut-riemannin-hypoteesia.jpg" alt="Illustration, AI-generated: an old white Finnish student cap resting on a black server rack in a dim data centre, with rows of servers and amber status lights in the background">
       <div class="post-body">
         <p>On 20 November, mathematician Levent Alp&ouml;ge <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis" target="_blank" rel="noopener">published a proof</a> of the Riemann hypothesis. He didn't do it alone. He did it together with Anthropic's AI, Claude. The next day the maintainers of the Lean proof assistant, Lean FRO and the Mathlib Initiative, said in <a href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai" target="_blank" rel="noopener">a joint statement</a> that they were fully confident the proof is correct.</p>
@@ -2195,6 +2210,8 @@ function synkkaaPiilotus() {
   document.querySelectorAll('.post-full').forEach(function (p) {
     var pois = p.style.display !== 'block';
     if (pois && p.firstChild) {
+      // Aani ei saa jatkua piilotetussa kirjoituksessa (sisalto irrotetaan DOMista).
+      p.querySelectorAll('audio').forEach(function (a) { a.pause(); });
       var varasto = document.createDocumentFragment();
       while (p.firstChild) { varasto.appendChild(p.firstChild); }
       p._sisalto = varasto;
