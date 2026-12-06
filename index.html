@@ -530,8 +530,6 @@
           <button type="button" data-nopeus="1.2" aria-pressed="false" aria-label="1,2 kertaa">1,2×</button>
           <button type="button" data-nopeus="1.5" aria-pressed="false" aria-label="1,5 kertaa">1,5×</button>
           <button type="button" data-nopeus="2" aria-pressed="false" aria-label="2 kertaa">2×</button>
-          <button type="button" data-nopeus="2.5" aria-pressed="false" aria-label="2,5 kertaa">2,5×</button>
-          <button type="button" data-nopeus="3" aria-pressed="false" aria-label="3 kertaa">3×</button>
         </div>
         <p class="kuuntele-huom" id="kuuntele-post35-huom">Ääni on tuotettu tekoälyllä.</p>
       </section>
@@ -2421,7 +2419,7 @@ window.addEventListener('popstate', function (e) { naytaHashinMukaan(false, e.st
 /* kuuntele-nopeus */
 (function () {
   var AVAIN = 'kuunteleNopeus';
-  function haeNopeus() { var n = 1; try { n = parseFloat(localStorage.getItem(AVAIN)) || 1; } catch (e) {} return n; }
+  function haeNopeus() { var n = 1; try { n = parseFloat(localStorage.getItem(AVAIN)) || 1; } catch (e) {} return [1, 1.2, 1.5, 2].indexOf(n) < 0 ? 1 : n; }
   function aseta(juuri, n) {
     juuri.querySelectorAll('.kuuntele audio').forEach(function (a) { a.defaultPlaybackRate = n; a.playbackRate = n; });
     juuri.querySelectorAll('.kuuntele-nopeus button').forEach(function (b) { b.setAttribute('aria-pressed', parseFloat(b.getAttribute('data-nopeus')) === n ? 'true' : 'false'); });
