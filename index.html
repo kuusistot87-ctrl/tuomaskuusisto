@@ -148,6 +148,13 @@
     .home-body > .home-grid,
     .home-body > .latest-link { margin-left: -150px; margin-right: -150px; }
   }
+  /* arkistoruudukko: kaikki kirjoitukset etusivulla kuuden uusimman alla (21.12.2026) */
+  .home-grid--arkisto { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .home-grid--arkisto .home-grid-title { font-size: 0.8rem; }
+  .home-grid--arkisto .home-grid-meta { font-size: 0.62rem; }
+  @media (max-width: 1023px) and (min-width: 601px) { .home-grid--arkisto { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .home-grid--arkisto { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+  @media (min-width: 1024px) { .home-body > .arkisto-otsikko { margin-left: -150px; margin-right: -150px; } }
   @media (max-width: 640px) {
     nav { padding: 0.8rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
     .nav-logo-text { font-size: 0.85rem; }
@@ -315,6 +322,8 @@
         </div>
       </div>
     </div>
+    <p class="page-sub arkisto-otsikko" style="margin:2.6rem 0 1.2rem">Aiemmat kirjoitukset</p>
+    <div class="home-grid home-grid--arkisto" id="arkistoRuudukko"></div>
     <p class="latest-link"><a tabindex="0" role="link" data-nap onclick="showPage('blog')">Kaikki kirjoitukset &rarr;</a></p>
   </div>
 </div>
@@ -3133,6 +3142,40 @@ window.addEventListener('popstate', function (e) { naytaHashinMukaan(false, e.st
   // Selain palauttaa nopeuden lahteen latautuessa, joten se asetetaan uudelleen toiston alkaessa.
   document.addEventListener('play', function (e) { if (e.target.closest && e.target.closest('.kuuntele')) { e.target.playbackRate = haeNopeus(); } }, true);
   window.kuunteleSynkka(document);
+})();
+</script>
+<script>
+/* Arkistoruudukko: rakennetaan kirjoituslistasta ja kirjoitusten kuvista, joten julkaisuskriptit eivat tarvitse muutoksia. */
+(function () {
+  var kohde = document.getElementById('arkistoRuudukko');
+  if (!kohde) return;
+  var uusimmat = {};
+  document.querySelectorAll('.home-body > .home-grid:not(.home-grid--arkisto) .home-grid-item').forEach(function (k) {
+    var m = (k.getAttribute('onclick') || '').match(/openPost\('(post\d+)'\)/);
+    if (m) uusimmat[m[1]] = 1;
+  });
+  document.querySelectorAll('#blog-list .post-item').forEach(function (li) {
+    var m = (li.getAttribute('onclick') || '').match(/openPost\('(post\d+)'\)/);
+    if (!m || uusimmat[m[1]]) return;
+    var id = m[1], pk = document.getElementById(id);
+    var kuva = pk && (pk.querySelector('.post-image') || (pk._sisalto && pk._sisalto.querySelector('.post-image')));
+    var meta = li.querySelector('.post-item-meta'), otsikko = li.querySelector('.post-item-title');
+    var d = document.createElement('div');
+    d.className = 'home-grid-item'; d.tabIndex = 0; d.setAttribute('role', 'link');
+    d.addEventListener('click', function () { showPage('blog', true); openPost(id); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); d.click(); } });
+    if (kuva) {
+      var img = document.createElement('img');
+      img.className = 'home-grid-img'; img.loading = 'lazy'; img.decoding = 'async';
+      img.width = 760; img.height = 507; img.src = kuva.getAttribute('src'); img.alt = kuva.getAttribute('alt') || '';
+      d.appendChild(img);
+    }
+    var b = document.createElement('div'); b.className = 'home-grid-body';
+    b.innerHTML = '<div class="home-grid-meta"></div><div class="home-grid-title"></div>';
+    b.firstChild.innerHTML = meta ? meta.innerHTML : '';
+    b.lastChild.innerHTML = otsikko ? otsikko.innerHTML : '';
+    d.appendChild(b); kohde.appendChild(d);
+  });
 })();
 </script>
 </body>
