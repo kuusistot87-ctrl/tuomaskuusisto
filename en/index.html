@@ -279,6 +279,13 @@
     <hr class="divider">
     <p class="page-sub" style="margin-bottom:1.2rem">Latest writings</p>
     <div class="home-grid">
+      <div class="home-grid-item" tabindex="0" role="link" data-nap onclick="showPage('blog', true); openPost('post42')">
+        <img class="home-grid-img" decoding="async" width="760" height="507" src="../Kuvat/post42-saanko-nahda-luvut.jpg" alt="Illustration, AI-generated: a full old lecture hall seen from the back row. The listeners sit on wooden benches with their backs to the camera, and far in front a small figure speaks before an empty blackboard">
+        <div class="home-grid-body">
+          <div class="home-grid-meta">December 30, 2026 &middot; Technology</div>
+          <div class="home-grid-title">May I see the numbers?</div>
+        </div>
+      </div>
       <div class="home-grid-item" tabindex="0" role="link" data-nap onclick="showPage('blog', true); openPost('post41')">
         <img class="home-grid-img" decoding="async" width="760" height="507" src="../Kuvat/post41-kaksi-vuotta-ja-kolme-kuukautta.jpg" alt="Illustration, AI-generated: on a clear freezing morning, a man with his hood up walks away from an open steel gate in a grey concrete wall, a bag in his hand. The low sun casts long shadows across the snowy road">
         <div class="home-grid-body">
@@ -314,13 +321,6 @@
           <div class="home-grid-title">The AI King</div>
         </div>
       </div>
-      <div class="home-grid-item" tabindex="0" role="link" data-nap onclick="showPage('blog', true); openPost('post36')">
-        <img class="home-grid-img" decoding="async" width="760" height="507" src="../Kuvat/post36-valvonta-yhteen-suuntaan.jpg" alt="Illustration, AI-generated: hands sealing a white envelope on a kitchen table. Next to it lies a phone face down, its camera lenses pointing up at the hands">
-        <div class="home-grid-body">
-          <div class="home-grid-meta">December 14, 2026 &middot; Society</div>
-          <div class="home-grid-title">Surveillance one way</div>
-        </div>
-      </div>
     </div>
     <p class="page-sub arkisto-otsikko" style="margin:2.6rem 0 1.2rem">Earlier writings</p>
     <div class="home-grid home-grid--arkisto" id="arkistoRuudukko"></div>
@@ -335,6 +335,11 @@
       <div class="aihe-suodatin" id="aiheSuodatin" role="group" aria-label="Filter by topic"></div>
         <ul class="post-list">
 
+        <li class="post-item" tabindex="0" role="link" data-nap onclick="openPost('post42')">
+          <div class="post-item-meta">December 30, 2026 &middot; Technology</div>
+          <div class="post-item-title">May I see the numbers?</div>
+          <div class="post-item-excerpt">A study's measurements came from a random number generator, and peer review noticed nothing. What else have we believed because the right person said so?</div>
+        </li>
         <li class="post-item" tabindex="0" role="link" data-nap onclick="openPost('post41')">
           <div class="post-item-meta">December 27, 2026 &middot; Society</div>
           <div class="post-item-title">Two years and three months</div>
@@ -548,6 +553,68 @@
 
 
       </ul>
+    </div>
+
+    <div id="post42" class="post-full">
+      <button class="back-btn" onclick="backToList()">&larr; All writings</button>
+      <h2 class="post-full-title">May I see the numbers?</h2>
+      <div class="post-full-meta">December 30, 2026 &middot; Technology &middot; tuomaskuusisto.fi/en/#saanko-nahda-luvut</div>
+      <img class="post-image" loading="lazy" decoding="async" width="760" height="507" src="../Kuvat/post42-saanko-nahda-luvut.jpg" alt="Illustration, AI-generated: a full old lecture hall seen from the back row. The listeners sit on wooden benches with their backs to the camera, and far in front a small figure speaks before an empty blackboard">
+      <div class="post-body">
+        <p>Fifteen athletes ran three kilometres, and researchers measured their oxygen uptake. That is what it said in <a href="https://doi.org/10.1371/journal.pone.0344573" target="_blank" rel="noopener">a scientific journal</a>.</p>
+        <p>But the numbers did not come from the runners. They came from a computer's random number generator.</p>
+        <p>How do we know? A computer cannot really draw numbers at random. Give it the same starting number and it always returns the same series, whatever the computer. The checkers gave it 42, the programmers' favourite, and <a href="https://blacklight.science/posts/papers-report-rng-data/" target="_blank" rel="noopener">out came the study's "measurements"</a>, runner by runner. You get exactly the same result every single time the starting number is 42.</p>
+        <p>Is this science? No. Was it treated as science? Yes. For nine months. <a href="https://blacklight.science/posts/papers-report-rng-data/" target="_blank" rel="noopener">Another one like it</a>, for almost six years.</p>
+        <p>Artificial intelligence makes a new kind of scrutiny possible. In December a company called Blacklight published <a href="https://blacklight.science/posts/papers-report-rng-data/" target="_blank" rel="noopener">a list of 500 studies</a> in which numbers presented as measurements match the output of a random number generator. Add the findings of a second group and the total is <a href="https://www.nature.com/articles/d41586-026-04116-6" target="_blank" rel="noopener">about 740</a>. One of them came from the laboratory of Nobel laureate David Baker. Baker <a href="https://www.seattletimes.com/seattle-news/uw-nobel-laureate-david-baker-apologizes-as-ai-review-flags-papers/" target="_blank" rel="noopener">apologised and took full responsibility</a>. His laboratory then had AI check more than 200 of its own studies. It raised concerns about three more.</p>
+        <p>The finding <a href="https://blacklight.science/posts/papers-report-rng-data/" target="_blank" rel="noopener">does not yet prove fraud</a>. Some of the numbers may be placeholders that someone forgot to replace with real data. But when 1,458 studies were picked at random, AI <a href="https://news.sulat.com/2026/12/27/ai-science-paper-audits/" target="_blank" rel="noopener">found a serious inconsistency</a> in roughly one in twenty. Would you eat from a jar in which every twentieth pill is wrong, if nobody could tell you which ones?</p>
+        <p>The problem does not stop with these studies. Some of them have been <a href="https://blacklight.science/posts/papers-report-rng-data/" target="_blank" rel="noopener">cited hundreds of times</a>, and whoever cites them treats the result as fact.</p>
+        <p><strong>What the stamp meant</strong></p>
+        <p>All of these studies had passed peer review. We have been taught that this is the quality control of science. Most of the time it means that a few experts in the field read the text and find it plausible. They do not usually recalculate the numbers. Outside the hard sciences it is often the only check there is.</p>
+        <p>There is a name for this: appeal to authority. A claim is true because the right person said so.</p>
+        <p>This has been known for a long time. The British medical journal BMJ sent 607 of its reviewers papers with nine major errors hidden in them. In the first paper a reviewer found <a href="https://pubmed.ncbi.nlm.nih.gov/18840867/" target="_blank" rel="noopener">2.58 on average</a>. The result was published in 2008. People went on trusting the stamp.</p>
+        <p>When a hundred psychology studies were repeated, <a href="https://pubmed.ncbi.nlm.nih.gov/26315443/" target="_blank" rel="noopener">36 per cent</a> gave a statistically significant result. Among the originals it was 97 per cent. In cancer biology experiments, <a href="https://pubmed.ncbi.nlm.nih.gov/34874005/" target="_blank" rel="noopener">46 per cent</a> of the effects measured were successfully replicated.</p>
+        <p><strong>Value is counted in citations</strong></p>
+        <p>The value of a study is largely measured by how many times other studies cite it. Google Scholar, for one, keeps count. Citations can also be bought. Researchers invented a scientist who did not exist and <a href="https://arxiv.org/abs/2402.04607" target="_blank" rel="noopener">bought him 50 citations</a> from a service that sells them. That is how even a junk study can look valuable.</p>
+        <p>Does this system have anything to do with the search for truth? Very little. The number of citations tells you how many people have repeated a claim. It does not tell you whether the claim is true.</p>
+        <p><strong>What generations believed</strong></p>
+        <p>We have believed authority before.</p>
+        <p><strong>Fat is to blame, not sugar.</strong> In 1967 a respected medical journal published a review that blamed heart disease on fat and cholesterol and played down sugar. The sugar industry <a href="https://pubmed.ncbi.nlm.nih.gov/27617709/" target="_blank" rel="noopener">had commissioned and paid for it</a>, set its objective and been shown the drafts. Readers were not told. It came to light in 2016, almost 50 years later.</p>
+        <p><strong>Opioids are not addictive.</strong> In 1980 the same journal printed a letter to the editor, a few sentences long, saying that hospital patients rarely became addicted. It was cited <a href="https://retractionwatch.com/2017/06/02/nejm-issues-unusual-warning-readers-1980-letter-opioid-addiction/" target="_blank" rel="noopener">608 times</a>. Of those citing it, 72 per cent used it as evidence that addiction is rare. The letter said nothing about people who took the drug at home for months. The rest is the history of the American opioid crisis.</p>
+        <p><strong>Stomach ulcers come from stress.</strong> Most of them come from <a href="https://www.nobelprize.org/prizes/medicine/2005/press-release/" target="_blank" rel="noopener">a bacterium</a>, and antibiotics cure them. Two Australians showed this in the 1980s, against the prevailing doctrine, and received the Nobel Prize in 2005.</p>
+        <p><strong>Tobacco is neither dangerous nor addictive.</strong> The tobacco companies <a href="https://reportsthatmatter.org/reports/us-v-philip-morris/full" target="_blank" rel="noopener">knew about the harm as early as the 1950s</a>. In December 1953 their executives met at a New York hotel and jointly hired a public relations firm. Three weeks later a full-page advertisement ran in 448 newspapers, assuring readers that cigarettes were not dangerous. In 1963 one company's general counsel wrote in a confidential memo that they were "in the business of selling nicotine, an addictive drug". Even so, as late as 1994 the heads of the seven largest companies <a href="https://www.pbs.org/wgbh/pages/frontline/shows/settlement/timelines/april94.html" target="_blank" rel="noopener">declared under oath</a> to Congress that they did not believe nicotine was addictive. In 2006 a federal court <a href="https://reportsthatmatter.org/reports/us-v-philip-morris/full" target="_blank" rel="noopener">found</a> that the companies had together misled the public for decades. It was a conspiracy, and there is a court ruling that says so.</p>
+        <p>These four are different cases. With sugar the funder was concealed, with opioids people repeated without reading, with ulcers they were honestly wrong, and with tobacco they lied together. What they share is that millions of people lived by these claims because someone with authority had made them.</p>
+        <p><strong>The one that showed its numbers got caught</strong></p>
+        <p>The running study was exposed because its data was public. Anyone could recalculate the numbers. Science was caught first because it is one of the few fields that even tries to put its evidence on display.</p>
+        <p>What about those who do not show their numbers?</p>
+        <p>Until now, checking has been expensive. Nobody recalculated the numbers in every study, because nobody had the time. Now there is time. I predict that everything that can be calculated, compared or traced to its source will be gone through in the same way:</p>
+        <p><strong>The case for our laws.</strong> Did the promised savings and jobs materialise? In 2025 the Finnish Council of Regulatory Impact Analysis issued <a href="https://valtioneuvosto.fi/-/lainsaadannon-arviointineuvoston-vuosikatsaus-2025-lainvalmistelun-vaikutusarvioinnin-taso-parantunut" target="_blank" rel="noopener">38 opinions</a> on government bills. Four in ten fell short of the two best grades. AI can read every bill from decades back and compare the promise with the outcome.</p>
+        <p><strong>Court sentences.</strong> Does the same crime bring the same punishment in Oulu and in Helsinki?</p>
+        <p><strong>Dietary guidelines and medicines.</strong> Who paid for the study the recommendation rests on?</p>
+        <p><strong>Tax money.</strong> Municipalities, Finland's regional health and social care authorities and organisations that receive grants all spend shared money, and every euro leaves a trace in the accounts. A machine can read every invoice, grant decision and set of minutes and compare them with each other. Who sits both at the table that hands out the money and at the table that receives it? Who collects fees from how many positions of trust? Which company always wins the same municipality's tenders? How many municipalities paid for the same consultant's report? Most of the time the answer may be perfectly legal. The person paying still has a right to see it.</p>
+        <p><strong>The writing of history.</strong> Every state teaches its own version of human history. Which parts of it can be true, and which simply cannot? How much credibility do they deserve? How many textbook truths go back to a single source that everyone else has copied?</p>
+        <p>I believe all of this will be worked out in the near future with the help of AI. I do not know what will be found. Some of our beliefs will hold, and that too is worth knowing. The machine will not settle everything. It does not tell us what is right, and it should not be believed blindly either. The same technology that exposes invented numbers can also invent them.</p>
+        <p><strong>If ski sounds were already too much</strong></p>
+        <p>In November 2023 Yle, Finland's public broadcaster, revealed that <a href="https://yle.fi/aihe/a/20-10005843" target="_blank" rel="noopener">some of the swish of skis and poles</a> in its cross-country skiing broadcasts is played by a musician on a synthesizer. The secret had held since the 1980s. The aftermath was more interesting. Yle ran <a href="https://yle.fi/a/74-20062181" target="_blank" rel="noopener">a separate story on the reactions</a> the same day. Many people laughed, but not everyone. "Something broke inside when I read this," wrote one reader. The journalist behind the story received <a href="https://yle.fi/aihe/a/20-10005860" target="_blank" rel="noopener">appalled feedback</a> asking whether anything could be trusted any more.</p>
+        <p>This was about the sounds of a ski race.</p>
+        <p>Most of us carry a clear picture of reality in our heads, and we believe in it without wavering. On it we build an identity, a view of the world and a whole set of other beliefs. It becomes what we consider healthy, right, normal and shameful. When one piece turns out to be staged, nobody mourns the sound of skis. They wonder what else has been staged.</p>
+        <p>What happens, then, when the same question is asked about history? About politics and democracy, the news, money and banks, universities, culture? About the pharmaceutical industry, about wars and how they began? What will people think when they see what kind of profile big companies and states can build of them through their own devices? Reprinting the textbooks will not be enough.</p>
+        <p>Some will defend the old belief more fiercely than ever, because laws, jobs and their sense of who they are have been built on it. Some will be angry. A person may have lived a whole life by the wrong advice, or been ashamed for nothing, and nobody will make up for it. The most dangerous outcome is to conclude in the end that nothing is true. Then the space goes to whoever shouts loudest. A society that believes in nothing is as easy to mislead as a society that believes everything.</p>
+        <p>There is another possibility. A belief that has been checked and holds is stronger than a belief you are not allowed to question. Trust comes from admitting mistakes and correcting them where everyone can see.</p>
+        <p><strong>Show it or don't invoke it</strong></p>
+        <p>The demand is simple. Anyone who appeals to a study, a figure or a calculation when deciding about other people's lives should publish the data so that anyone can check it. If it cannot be shown, it should not be invoked.</p>
+        <p>"The experts say so" has been a good enough reason for generations. Now we can ask: may I see the numbers?</p>
+        <p><em>The image is an AI-generated illustration.</em></p>
+      </div>
+      <details class="fb-version menetelma">
+        <summary>How I calculated</summary>
+        <p class="fb-note">The figures can be checked from the linked sources. The interpretations and the sharp edges are my own.</p>
+        <div class="fb-text">
+          <p><strong>One study in twenty.</strong> Science Audit picked 1,458 studies at random from 48 journals. AI found at least one inconsistency in 14 per cent of them and rated about a third of those serious. That comes to just under five per cent, or roughly one in twenty. The assessment was made by AI, not by a human.</p>
+          <p><strong>About 740 studies.</strong> Two groups screened some nine million articles, so matches were found in less than 0.01 per cent. The groups' reports have not been peer reviewed, and not every match has been checked by a human.</p>
+          <p><strong>Nine months and almost six years.</strong> The running study was published on 6 March 2026 and the other example on 10 February 2021. Blacklight published its list on 10 December 2026.</p>
+          <p><strong>Four in ten.</strong> According to the Council of Regulatory Impact Analysis, 60 per cent of government bills received the best or second-best grade. The remaining 40 per cent did not.</p>
+        </div>
+      </details>
     </div>
 
     <div id="post41" class="post-full">
@@ -3030,7 +3097,7 @@ function openPost(id, ohitaHash) {
   document.getElementById('blog-list').style.display = 'none';
   document.querySelectorAll('.post-full').forEach(function(p) { p.style.display = 'none'; });
   document.getElementById(id).style.display = 'block';
-  var anchors = { post41:'kaksi-vuotta-ja-kolme-kuukautta', post40:'ei-viela-vanhusvalta', post39:'liian-hyva-siina', post38:'viimeiset-ihmiset', post37:'tekoalykuningas', post36:'valvonta-yhteen-suuntaan', post35:'kehruu-jenny-ei-ratkaissut-riemannin-hypoteesia', post34:'kuka-ostaa', post33:'joka-kuudes-ilman-velvollisuutta', post32:'oma-pesa-kuntoon-ensin', post31:'rajavartijana-nollatuntisopimuksella', post30:'nelja-euroa-ja-kolmekymmentayksi-senttia', post29:'keksitty-rasanen', post28:'suhteellinen-aanenpaino', post27:'asevelvolliset-vanhustenvallan-alla', post26:'oikeusvaltio-joka-vaikeni', post25:'ranska-palaa', post24:'vihollisen-asianajaja', post23:'valtion-poydalla', post22:'kaada-ensin', post20:'teras-ennen-vuotta-1945', post19:'mista-he-sen-tietaisivat', post18:'uhkapelia-ihmiskunnalla', post17:'kun-hysteria-palasi', post16:'robotti-juoksi', post15:'same-lindsay', post14:'yksi-tiedosto', post13:'pyoroovi', post12:'tasa-arvon-nimissa', post10:'kehitysapu', post8:'tasavalta', post5:'kela-pride', post6:'jaloa-kaksinaismoraalia', post7:'menisitko-sina', post4:'uhriporssi', post11:'riemu', post1:'yle-facebook', post9:'yle-vahtikoira' };
+  var anchors = { post42:'saanko-nahda-luvut', post41:'kaksi-vuotta-ja-kolme-kuukautta', post40:'ei-viela-vanhusvalta', post39:'liian-hyva-siina', post38:'viimeiset-ihmiset', post37:'tekoalykuningas', post36:'valvonta-yhteen-suuntaan', post35:'kehruu-jenny-ei-ratkaissut-riemannin-hypoteesia', post34:'kuka-ostaa', post33:'joka-kuudes-ilman-velvollisuutta', post32:'oma-pesa-kuntoon-ensin', post31:'rajavartijana-nollatuntisopimuksella', post30:'nelja-euroa-ja-kolmekymmentayksi-senttia', post29:'keksitty-rasanen', post28:'suhteellinen-aanenpaino', post27:'asevelvolliset-vanhustenvallan-alla', post26:'oikeusvaltio-joka-vaikeni', post25:'ranska-palaa', post24:'vihollisen-asianajaja', post23:'valtion-poydalla', post22:'kaada-ensin', post20:'teras-ennen-vuotta-1945', post19:'mista-he-sen-tietaisivat', post18:'uhkapelia-ihmiskunnalla', post17:'kun-hysteria-palasi', post16:'robotti-juoksi', post15:'same-lindsay', post14:'yksi-tiedosto', post13:'pyoroovi', post12:'tasa-arvon-nimissa', post10:'kehitysapu', post8:'tasavalta', post5:'kela-pride', post6:'jaloa-kaksinaismoraalia', post7:'menisitko-sina', post4:'uhriporssi', post11:'riemu', post1:'yle-facebook', post9:'yle-vahtikoira' };
   if (!ohitaHash && anchors[id]) { paivitaOsoite(anchors[id], 'blog'); }
   naytaPostNav(id);
   synkkaaPiilotus();
@@ -3149,7 +3216,7 @@ function naytaPostNav(id) {
 
 rakennaSuodatin();
 
-var ANKKURIKARTTA = { 'kaksi-vuotta-ja-kolme-kuukautta':'post41', 'ei-viela-vanhusvalta':'post40', 'liian-hyva-siina':'post39', 'viimeiset-ihmiset':'post38', 'tekoalykuningas':'post37', 'valvonta-yhteen-suuntaan':'post36', 'kehruu-jenny-ei-ratkaissut-riemannin-hypoteesia':'post35', 'kuka-ostaa':'post34', 'joka-kuudes-ilman-velvollisuutta':'post33', 'oma-pesa-kuntoon-ensin':'post32', 'rajavartijana-nollatuntisopimuksella':'post31', 'nelja-euroa-ja-kolmekymmentayksi-senttia':'post30', 'keksitty-rasanen':'post29', 'suhteellinen-aanenpaino':'post28', 'asevelvolliset-vanhustenvallan-alla':'post27', 'oikeusvaltio-joka-vaikeni':'post26', 'ranska-palaa':'post25', 'vihollisen-asianajaja':'post24', 'valtion-poydalla':'post23', 'kaada-ensin':'post22', 'teras-ennen-vuotta-1945':'post20', 'mista-he-sen-tietaisivat':'post19', 'uhkapelia-ihmiskunnalla':'post18', 'kun-hysteria-palasi':'post17', 'robotti-juoksi':'post16', 'same-lindsay':'post15', 'yksi-tiedosto':'post14', 'pyoroovi':'post13', 'tasa-arvon-nimissa':'post12', 'kehitysapu':'post10', 'tasavalta':'post8', 'kela-pride':'post5', 'jaloa-kaksinaismoraalia':'post6', 'menisitko-sina':'post7', 'uhriporssi':'post4', 'riemu':'post11', 'yle-facebook':'post1', 'yle-vahtikoira':'post9' };
+var ANKKURIKARTTA = { 'saanko-nahda-luvut':'post42', 'kaksi-vuotta-ja-kolme-kuukautta':'post41', 'ei-viela-vanhusvalta':'post40', 'liian-hyva-siina':'post39', 'viimeiset-ihmiset':'post38', 'tekoalykuningas':'post37', 'valvonta-yhteen-suuntaan':'post36', 'kehruu-jenny-ei-ratkaissut-riemannin-hypoteesia':'post35', 'kuka-ostaa':'post34', 'joka-kuudes-ilman-velvollisuutta':'post33', 'oma-pesa-kuntoon-ensin':'post32', 'rajavartijana-nollatuntisopimuksella':'post31', 'nelja-euroa-ja-kolmekymmentayksi-senttia':'post30', 'keksitty-rasanen':'post29', 'suhteellinen-aanenpaino':'post28', 'asevelvolliset-vanhustenvallan-alla':'post27', 'oikeusvaltio-joka-vaikeni':'post26', 'ranska-palaa':'post25', 'vihollisen-asianajaja':'post24', 'valtion-poydalla':'post23', 'kaada-ensin':'post22', 'teras-ennen-vuotta-1945':'post20', 'mista-he-sen-tietaisivat':'post19', 'uhkapelia-ihmiskunnalla':'post18', 'kun-hysteria-palasi':'post17', 'robotti-juoksi':'post16', 'same-lindsay':'post15', 'yksi-tiedosto':'post14', 'pyoroovi':'post13', 'tasa-arvon-nimissa':'post12', 'kehitysapu':'post10', 'tasavalta':'post8', 'kela-pride':'post5', 'jaloa-kaksinaismoraalia':'post6', 'menisitko-sina':'post7', 'uhriporssi':'post4', 'riemu':'post11', 'yle-facebook':'post1', 'yle-vahtikoira':'post9' };
 
 // Osoiterivi on OSA NAKYMAA. Jos hash jaa osoittamaan kirjoitukseen jota ei
 // enaa nayteta, sivun paivitys tai jaettu linkki avaa eri sivun kuin mita
